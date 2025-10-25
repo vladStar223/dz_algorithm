@@ -1,0 +1,149 @@
+#pragma once
+#include <string>
+#include <vector>
+#include<sstream>
+struct Date
+{
+	int day;
+	int month;
+	int year;
+	bool operator > (const Date& date)
+	{
+		if (year > date.year) {
+			return true;
+		}
+		else  if(year == date.year){
+			if (month > date.month) {
+				return true;
+			}
+			else if (month == date.month) {
+				if (day > date.day) {
+					return true;
+				}
+				else {
+					return false;
+				}
+			}
+			
+
+			
+		}
+		return false;
+		
+	
+
+	}
+	bool operator < (const Date& date)
+	{
+		if (year < date.year) {
+			return true;
+		}
+		else  if (year == date.year) {
+			if (month < date.month) {
+				return true;
+			}
+			else if (month == date.month) {
+				if (day < date.day) {
+					return true;
+				}
+				else {
+					return false;
+				}
+			}
+
+
+
+		}
+		return false;
+
+
+
+	}
+};
+struct FullName
+{
+	std::string name;
+	std::string middle_name;
+	std::string last_name;
+	bool operator > (const FullName& full_name) 
+	{
+		if (name > full_name.name) {
+			return true;
+		}
+		else if (name == full_name.name) {
+			if (middle_name > full_name.middle_name) {
+				return true;
+			}
+			else if(middle_name == full_name.middle_name) {
+				if (last_name > full_name.last_name) {
+					return true;
+				}
+				else {
+					return false;
+				}
+			}
+		}
+		return false;
+
+	}
+	bool operator < (const FullName& full_name)
+	{
+		if (name < full_name.name) {
+			return true;
+		}
+		else if (name == full_name.name) {
+			if (middle_name < full_name.middle_name) {
+				return true;
+			}
+			else if (middle_name == full_name.middle_name) {
+				if (last_name < full_name.last_name) {
+					return true;
+				}
+				else {
+					return false;
+				}
+			}
+		}
+		return false;
+
+	}
+};
+struct Data
+{
+	Date date;
+	FullName full_name;
+	bool operator < (const Data& data)
+	{
+		if (date > data.date) {
+			return true;
+		}
+		if (full_name < data.full_name) {
+			return true;
+		}
+		return false;
+	};
+	bool operator > (const Data& data)
+	{
+		if (date < data.date) {
+			return true;
+		}
+		if (full_name > data.full_name) {
+			return true;
+		}
+		return false;
+	};
+};
+std::ostream& operator << (std::ostream& os, FullName& full_name);
+
+
+std::ostream& operator << (std::ostream& os, Date& date);
+
+
+std::ostream& operator << (std::ostream& os, Data& data);
+
+
+Data parser(std::string line );
+int partition(std::vector<Data>& arr, int left, int right);
+void quick_sort_S(std::vector<Data>& arr, int left, int right);
+void quick_sort(std::vector<Data>&arr, int size);
+void double_track(std::vector<Data> &arr, int size);
