@@ -117,6 +117,12 @@ struct Data
 	bool operator < (const Data& data)
 	{
 		// Сначала сравниваем по дате (по убыванию)
+		if (application_number < data.application_number) {
+			return  false;
+		}
+		else if (application_number > data.application_number) {
+			return  true;
+		}
 		if (date > data.date) {
 			return true;
 		}
@@ -130,8 +136,15 @@ struct Data
 	};
 	bool operator > (const Data& data)
 	{
+		
 		// Сначала сравниваем по дате (по убыванию)
-		if (date < data.date) {
+		if (application_number < data.application_number) {
+			return  true;
+		}
+		else if (application_number > data.application_number) {
+			return  false;
+		}
+		else if (date < data.date) {
 			return true;
 		}
 		else if (date > data.date) {

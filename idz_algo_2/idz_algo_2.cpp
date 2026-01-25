@@ -43,4 +43,14 @@ int main()
     }
     std::cout << "Binary_search_first" << std::endl;
     int steps_binary = 0;
+    quick_sort(data, data.size());
+    int index2 = binary_search_first(data,key,steps_binary);
+    if (index2 == -1) {
+        std::cout << "Key does not find" << std::endl;
+    }
+    else {
+        std::cout << "Key in file" << std::endl;
+        std::cout << "Line " << data[index2].line_number << std::endl;
+        std::cout << "Steps " << steps_linear << std::endl;
+    }
 }
