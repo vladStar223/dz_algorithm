@@ -52,10 +52,11 @@ Data parser(std::string line, int number)
 
 
 // Однородный бинарный поиск первого вхождения
-long int binary_search_first(const std::vector<Data>& arr, int target) {
+long int binary_search_first(const std::vector<Data>& arr, int target, int& steps) {
 	int left = -1;               
 	int right = arr.size();       
 	while (right - left > 1) {
+		steps++;
 		int mid = left + (right - left) / 2;
 
 		if (arr[mid].application_number < target) {
@@ -70,4 +71,44 @@ long int binary_search_first(const std::vector<Data>& arr, int target) {
 	}
 
 	return -1;  // не найдено
+}
+
+int linear_search_with_barrier(std::vector<Data>& arr, int barrier, int key, int& steps) {
+	steps = 0;
+
+	
+
+	// Сохраняем последний элемент
+	Data original_last = arr[barrier - 1];
+
+	// Устанавливаем барьер
+	arr[barrier - 1].application_number = key;
+
+	// Линейный поиск (без проверки границ благодаря барьеру)
+	int i = 0;
+	while (arr[i].application_number != key) {
+		i++;
+		steps++;
+	}
+
+	// Восстанавливаем оригинальный элемент
+	arr[barrier - 1] = original_last;
+
+	// Проверяем результат
+	if (i < barrier - 1) {
+		// Нашли реальный элемент до барьера
+		steps++;  // Учитываем последнее сравнение, которое завершило цикл
+		return i;
+	}
+
+	// Дошли до барьера
+	steps++;  // Учитываем последнее сравнение
+
+	// Проверяем, был ли искомый элемент на последней позиции изначально
+	if (original_last.application_number == key) {
+		return barrier - 1;
+	}
+
+	// Элемент не найден
+	return -1;
 }

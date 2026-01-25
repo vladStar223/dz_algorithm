@@ -153,4 +153,5 @@ std::ostream& operator << (std::ostream& os, Data& data);
 
 
 Data parser(std::string line ,int number);
-long int binary_search_first(const std::vector<Data>& arr, int target);
+long int binary_search_first(const std::vector<Data>& arr, int target, int& steps);
+int linear_search_with_barrier(std::vector<Data>& arr, int barrier, int key, int& steps);
