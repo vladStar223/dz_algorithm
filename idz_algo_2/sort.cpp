@@ -112,3 +112,40 @@ int linear_search_with_barrier(std::vector<Data>& arr, int barrier, int key, int
 	// Ёлемент не найден
 	return -1;
 }
+
+int partition(std::vector<Data>& arr, int left, int right)
+{
+
+	Data pivot = arr[left];
+	int i = left + 1;
+	int j = right;
+	while (i <= j) {
+		while (i <= right && arr[i] < pivot) {
+			i++;
+		}
+		while (j >= left + 1 && arr[j] > pivot) {
+			j--;
+		}
+		if (i <= j) {
+			std::swap(arr[i], arr[j]);
+			i++;
+			j--;
+		}
+	}
+	std::swap(arr[left], arr[j]);
+	return j;
+
+}
+void quick_sort_S(std::vector<Data>& arr, int left, int right)
+{
+	if (left < right) {
+		int p = partition(arr, left, right);
+		quick_sort_S(arr, left, p - 1);
+		quick_sort_S(arr, p + 1, right);
+	}
+
+}
+void quick_sort(std::vector<Data>& arr, int size)
+{
+	quick_sort_S(arr, 0, size - 1);
+}
