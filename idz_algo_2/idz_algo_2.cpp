@@ -17,7 +17,7 @@ int main()
     int key;
     std::cout << "Input key" << std::endl;
     std::cin >> key;
-    std::ifstream in("data3.txt");
+    std::ifstream in("data4.txt");
     std::vector<Data> data;
    
     int i = 1;
@@ -30,27 +30,4 @@ int main()
             
         }
     }
-    std::cout << "Linear_search_with_barrier" << std::endl;
-    int steps_linear = 0;
-    int index1 = linear_search_with_barrier(data, data.size(), key, steps_linear);
-    if (index1 == -1) {
-        std::cout << "Key does not find" << std::endl;
-    }
-    else {
-        std::cout << "Key in file" << std::endl;
-        std::cout << "Line " <<data[index1].line_number  <<std::endl;
-        std::cout << "Steps " <<steps_linear << std::endl;
-    }
-    std::cout << "Binary_search_first" << std::endl;
-    int steps_binary = 0;
-    quick_sort(data, data.size());
-    int index2 = binary_search_first(data,key,steps_binary);
-    if (index2 == -1) {
-        std::cout << "Key does not find" << std::endl;
-    }
-    else {
-        std::cout << "Key in file" << std::endl;
-        std::cout << "Line " << data[index2].line_number << std::endl;
-        std::cout << "Steps " << steps_linear << std::endl;
-    }
-}
+    
