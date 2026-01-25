@@ -28,10 +28,10 @@ std::ostream& operator<<(std::ostream& os, Date& date)
 
 std::ostream& operator<<(std::ostream& os, Data& data)
 {
-	return os << data.date <<" " << data.full_name << "\n";
+	return os << data.date <<" " << data.full_name << data.application_number<<"\n";
 }
 
-Data parser(std::string line)
+Data parser(std::string line, int number)
 {
 	Data data;
 	std::istringstream ss(line);
@@ -44,94 +44,30 @@ Data parser(std::string line)
 	std::getline(name_stream, data.full_name.last_name, '.');
 	std::getline(name_stream, data.full_name.name, '.');
 	std::getline(name_stream, data.full_name.middle_name, '.');
+	
+	ss >> data.application_number;
+	data.line_number = number;
 	return data;
 }
 
-int partition(std::vector<Data>& arr, int left,int right)
-{
-	
-	Data pivot = arr[left];
-	int i = left + 1;
-	int j = right;
-	while (i <= j) {
-		while (i <= right && arr[i]<pivot) {
-			i++;
-		}
-		while (j>= left + 1 && arr[j] > pivot) {
-			j--;
-		}
-		if (i <= j) {
-			std::swap(arr[i], arr[j]);
-			i++;
-			j--;
-		}
-	}
-	std::swap(arr[left], arr[j]);
-	return j;
 
-}
-void quick_sort_S(std::vector<Data>& arr, int left, int right)
-{
-	if (left < right) {
-		int p = partition(arr, left, right);
-		quick_sort_S(arr, left, p - 1);
-		quick_sort_S(arr, p + 1, right);
-	}
+// Однородный бинарный поиск первого вхождения
+long int binary_search_first(const std::vector<Data>& arr, int target) {
+	int left = -1;               
+	int right = arr.size();       
+	while (right - left > 1) {
+		int mid = left + (right - left) / 2;
 
-}
-void quick_sort(std::vector<Data>& arr, int size)
-{
-	quick_sort_S(arr,0, size-1);
-}
-void double_track(std::vector<Data>& arr, int size) {
-	
-	int n = size;
-	if (n <= 1) return;
-
-	std::vector<Data> temp(2 * n);  // Буфер
-	int left = n;
-	int right = n;
-	// Добавляем элемент первый
-	temp[n] = arr[0];
-
-	for (int i = 1; i < n; i++) {
-		Data current = arr[i];
-
-		if (current < temp[left]) {
-			left--;
-			temp[left] = current;
-		}
-		else if (current > temp[right]) {
-			right++;
-			temp[right] = current;
+		if (arr[mid].application_number < target) {
+			left = mid;           
 		}
 		else {
-			// Бин поиск
-			int low = left;
-			int high = right;
-
-			while (low <= high) {
-				int mid = low + (high - low) / 2;
-				if (temp[mid] > current) {
-					high = mid - 1;
-				}
-				else {
-					low = mid + 1;
-				}
-			}
-
-			// Сдвигаем
-			for (int j = right; j >= low; j--) {
-				temp[j + 1] = temp[j];
-			}
-
-			temp[low] = current;
-			right++;
+			right = mid;          
 		}
 	}
-
-	// Копируем обратно
-	for (int i = 0; i < n; i++) {
-		arr[i] = temp[left + i];
+	if (right < arr.size() && arr[right].application_number == target) {
+		return arr[right].line_number; // Возращаем номер строки
 	}
+
+	return -1;  // не найдено
 }

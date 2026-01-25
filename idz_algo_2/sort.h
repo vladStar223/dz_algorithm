@@ -112,6 +112,8 @@ struct Data
 {
 	Date date;
 	FullName full_name;
+	long int application_number;
+	long int line_number;
 	bool operator < (const Data& data)
 	{
 		// Сначала сравниваем по дате (по убыванию)
@@ -150,8 +152,5 @@ std::ostream& operator << (std::ostream& os, Date& date);
 std::ostream& operator << (std::ostream& os, Data& data);
 
 
-Data parser(std::string line );
-int partition(std::vector<Data>& arr, int left, int right);
-void quick_sort_S(std::vector<Data>& arr, int left, int right);
-void quick_sort(std::vector<Data>&arr, int size);
-void double_track(std::vector<Data> &arr, int size);
+Data parser(std::string line ,int number);
+long int binary_search_first(const std::vector<Data>& arr, int target);

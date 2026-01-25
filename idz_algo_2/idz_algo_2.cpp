@@ -14,15 +14,18 @@ int main()
     int n;
     std::cout << "Input n" << std::endl;
     std::cin >> n;
-    std::ifstream in("data.txt");
+    int key;
+    std::cout << "Input key" << std::endl;
+    std::cin >> key;
+    std::ifstream in("data3.txt");
     std::vector<Data> data;
     
-    int i = 0;
+    int i = 1;
     if (in.is_open())
     {
-        while (std::getline(in, line) && n > i)
+        while (std::getline(in, line) && n >= i)
         {
-            data.push_back(parser(line));
+            data.push_back(parser(line,i));
             i = i + 1;
             
         }
