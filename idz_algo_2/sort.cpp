@@ -18,7 +18,7 @@ std::ostream& operator<<(std::ostream& os, Date& date)
 		day = std::to_string(date.day);
 	}
 	if (date.month < 10) {
-		moth = "0" + std::to_string(date.day);
+		moth = "0" + std::to_string(date.month);
 	}
 	else {
 		moth = std::to_string(date.month);
@@ -83,61 +83,55 @@ void quick_sort(std::vector<Data>& arr, int size)
 {
 	quick_sort_S(arr,0, size-1);
 }
-void double_track(std::vector<Data> &arr, int size)
-{
-	int n = arr.size();
+void double_track(std::vector<Data>& arr, int size) {
+	
+	int n = size;
 	if (n <= 1) return;
 
-	// Шаг 1: Создаем временный массив (циклический буфер)
-	std::vector<Data> temp(n);
+	std::vector<Data> temp(2 * n);  // Буфер
+	int left = n;
+	int right = n;
+	// Добавляем элемент первый
+	temp[n] = arr[0];
 
-	// Инициализируем указатели на начало и конец отсортированной части
-	int first = 0;  // Указывает на первый элемент в отсортированной части
-	int last = 0;   // Указывает на последний элемент в отсортированной части
-
-	// Помещаем первый элемент исходного массива в буфер
-	temp[0] = arr[0];
-
-	// Шаг 2: Обрабатываем остальные элементы
 	for (int i = 1; i < n; i++) {
 		Data current = arr[i];
 
-		// СЛУЧАЙ 1: Элемент меньше всех в отсортированной части
-		// Вставляем в начало
-		if (current < temp[first]) {
-			first = (first - 1 + n) % n;  // Сдвигаем начало влево (циклически)
-			temp[first] = current;
+		if (current < temp[left]) {
+			left--;
+			temp[left] = current;
 		}
-		// СЛУЧАЙ 2: Элемент больше всех в отсортированной части  
-		// Вставляем в конец
-		else if (current > temp[last]) {
-			last = (last + 1);        // Сдвигаем конец вправо (циклически)
-			temp[last] = current;
+		else if (current > temp[right]) {
+			right++;
+			temp[right] = current;
 		}
-		// СЛУЧАЙ 3: Элемент должен быть в середине
-		// Вставляем между существующими элементами
 		else {
-			// Находим позицию для вставки, двигаясь от конца к началу
-			int j = last;
+			// Бин поиск
+			int low = left;
+			int high = right;
 
-			// Сдвигаем все элементы, большие чем current, вправо
-			while (current < temp[j]) {
-				int next_pos = (j + 1) % n;
-				temp[next_pos] = temp[j];
-				j = (j - 1 + n) % n;
+			while (low <= high) {
+				int mid = low + (high - low) / 2;
+				if (temp[mid] > current) {
+					high = mid - 1;
+				}
+				else {
+					low = mid + 1;
+				}
 			}
 
-			// Вставляем current на найденную позицию
-			int insert_pos = (j + 1) % n;
-			temp[insert_pos] = current;
-			last = (last + 1) % n;  // Расширяем конец отсортированной части
+			// Сдвигаем
+			for (int j = right; j >= low; j--) {
+				temp[j + 1] = temp[j];
+			}
+
+			temp[low] = current;
+			right++;
 		}
 	}
 
-	// Шаг 3: Копируем из временного массива обратно в исходный
-	// Учитываем циклическую природу буфера
+	// Копируем обратно
 	for (int i = 0; i < n; i++) {
-		arr[i] = temp[(first + i) % n];
+		arr[i] = temp[left + i];
 	}
-	
 }

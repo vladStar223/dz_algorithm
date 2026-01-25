@@ -21,21 +21,19 @@ int main()
         while (std::getline(in, line))
         {
             data.push_back(parser(line));
-            if (data.size() > 50) {
-                break;
-            }
+            
         }
     }
     int n = data.size();
     in.close();
     std::vector<Data> data1 = data;
-   // auto start = std::chrono::high_resolution_clock::now();
-    //quick_sort(data, n);
-    //auto stop = std::chrono::high_resolution_clock::now();
+  auto start = std::chrono::high_resolution_clock::now();
+   quick_sort(data, n);
+    auto stop = std::chrono::high_resolution_clock::now();
     auto start1 = std::chrono::high_resolution_clock::now();
     double_track(data1, n);
     auto stop1 = std::chrono::high_resolution_clock::now();
-   // auto duration = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
+    auto duration = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
     auto duration1 = std::chrono::duration_cast<std::chrono::seconds>(stop1 - start1);
     std::ofstream out1;
     std::ofstream out2;
@@ -44,14 +42,14 @@ int main()
 
     if (out1.is_open())
     {
-        /*
+        
         out1 << "Time" << std::endl;
         out1 << duration.count() << std::endl;
         for (int i = 0; i < n; i++)
         {
             out1 << data[i];
         }
-        */
+        
     }
     if (out2.is_open())
     {

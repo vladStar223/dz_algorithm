@@ -114,23 +114,31 @@ struct Data
 	FullName full_name;
 	bool operator < (const Data& data)
 	{
+		// —начала сравниваем по дате (по убыванию)
 		if (date > data.date) {
 			return true;
 		}
-		if (full_name < data.full_name) {
-			return true;
+		else if (date < data.date) {
+			return false;
 		}
-		return false;
+		else {
+			// ≈сли даты равны, сравниваем по имени (по возрастанию)
+			return full_name < data.full_name;
+		}
 	};
 	bool operator > (const Data& data)
 	{
+		// —начала сравниваем по дате (по убыванию)
 		if (date < data.date) {
 			return true;
 		}
-		if (full_name > data.full_name) {
-			return true;
+		else if (date > data.date) {
+			return false;
 		}
-		return false;
+		else {
+			// ≈сли даты равны, сравниваем по имени (по возрастанию)
+			return full_name > data.full_name;
+		}
 	};
 };
 std::ostream& operator << (std::ostream& os, FullName& full_name);
