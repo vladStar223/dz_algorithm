@@ -51,6 +51,6 @@ int main()
     else {
         std::cout << "Key in file" << std::endl;
         std::cout << "Line " << data[index2].line_number << std::endl;
-        std::cout << "Steps " << steps_linear << std::endl;
+        std::cout << "Steps " << steps_binary << std::endl;
     }
 }
