@@ -12,7 +12,7 @@ int main()
     std::cout << "Hello World!\n";
     std::string line;
 
-    std::ifstream in("data.txt");
+    std::ifstream in("data_test.txt");
     std::vector<Data> data;
     
 
@@ -37,8 +37,8 @@ int main()
     auto duration1 = std::chrono::duration_cast<std::chrono::seconds>(stop1 - start1);
     std::ofstream out1;
     std::ofstream out2;
-    out1.open("output1.txt");
-    out2.open("output2.txt");
+    out1.open("output11.txt");
+    out2.open("output22.txt");
 
     if (out1.is_open())
     {
