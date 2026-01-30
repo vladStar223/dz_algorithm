@@ -58,19 +58,17 @@ long int binary_search_first(const std::vector<Data>& arr, int target, int& step
 		int right = arr.size();
 		steps = 0;
 
-		// Для убывающего массива логика обратная:
-		// Если arr[mid] > target, то target находится ПРАВЕЕ (в меньших значениях)
-		// Если arr[mid] <= target, то target находится ЛЕВЕЕ или это искомый элемент
+		
 
 		while (right - left > 1) {
 			steps++;
 			int mid = left + (right - left) / 2;
 
 			if (arr[mid].application_number > target) {
-				left = mid;           // target в правой части (меньшие значения)      
+				left = mid;                
 			}
 			else {
-				right = mid;          // target в левой части (большие или равные значения)
+				right = mid;          
 			}
 		}
 
@@ -87,33 +85,33 @@ int linear_search_with_barrier(std::vector<Data>& arr, int barrier, int key, int
 
 	
 
-	// Сохраняем последний элемент
+	
 	Data original_last = arr[barrier - 1];
 
-	// Устанавливаем барьер
+	
 	arr[barrier - 1].application_number = key;
 
-	// Линейный поиск (без проверки границ благодаря барьеру)
+
 	int i = 0;
 	while (arr[i].application_number != key) {
 		i++;
 		steps++;
 	}
 
-	// Восстанавливаем оригинальный элемент
+	
 	arr[barrier - 1] = original_last;
 
-	// Проверяем результат
+	
 	if (i < barrier - 1) {
-		// Нашли реальный элемент до барьера
-		steps++;  // Учитываем последнее сравнение, которое завершило цикл
+		
+		steps++;  
 		return i;
 	}
 
-	// Дошли до барьера
-	steps++;  // Учитываем последнее сравнение
+	
+	steps++; 
 
-	// Проверяем, был ли искомый элемент на последней позиции изначально
+	
 	if (original_last.application_number == key) {
 		return barrier - 1;
 	}
