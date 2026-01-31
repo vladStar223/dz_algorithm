@@ -42,7 +42,7 @@ Data parser(std::string line, int number)
 {
 	Data data;
 
-	// Удаляем начальные и конечные пробелы
+
 	line = trim(line);
 	std::istringstream ss(line);
 	char dot; 
@@ -57,11 +57,11 @@ Data parser(std::string line, int number)
 	
 	ss >> data.application_number;
 	data.line_number = number;
-	// Читаем остаток строки как описание
+
 	std::string remaining;
 	std::getline(ss, remaining);
 
-	// Обрезаем пробелы в начале и конце описания
+	
 	data.description = trim(remaining);
 	return data;
 }
@@ -99,15 +99,15 @@ int boyerMooreHorspoolSearch(const std::string& text, const std::string& pattern
 
 	if (m == 0 || n < m) return 0;
 
-	// Создаем таблицу смещений
+	
 	int badChar[alphabet_size];
 
-	// Инициализируем все смещения длиной шаблона
+	
 	for (int i = 0; i < alphabet_size; i++) {
 		badChar[i] = m;
 	}
 
-	// Заполняем таблицу для символов шаблона
+	
 	for (int i = 0; i < m - 1; i++) {
 		badChar[(unsigned char)pattern[i]] = m - 1 - i;
 	}
@@ -118,18 +118,18 @@ int boyerMooreHorspoolSearch(const std::string& text, const std::string& pattern
 	while (i <= n - m) {
 		int j = m - 1;
 
-		// Сравниваем с конца шаблона
+		
 		while (j >= 0 && pattern[j] == text[i + j]) {
 			j--;
 		}
 
 		if (j < 0) {
-			// Найдено совпадение
+			
 			count++;
-			i++; // Сдвигаем на 1 для поиска следующего вхождения
+			i++; 
 		}
 		else {
-			// Сдвигаем по таблице
+			
 			i += badChar[(unsigned char)text[i + m - 1]];
 		}
 	}
