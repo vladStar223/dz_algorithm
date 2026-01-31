@@ -1,87 +1,68 @@
 ﻿// idz_algo_2.cpp : Этот файл содержит функцию "main". Здесь начинается и заканчивается выполнение программы.
 //
-
-#include <string>
 #include <iostream>
+#include <fstream>
+#include <string>
 #include <vector>
-#include "sort.h"
+#include <chrono>
 #include <iomanip>
+#include "sort.h"
+
 using namespace std;
+using namespace chrono;
+
 int main()
 {
-    std::cout << "Программа поиска подстрок в данных\n";
+    cout << "Search\n";
 
     int n;
-    std::cout << "Введите количество строк для обработки (n): ";
-    std::cin >> n;
+    cout << "Input n ";
+    cin >> n;
 
-    if (n < 10) {
-        cout << "n должно быть не меньше 10\n";
-        return 1;
-    }
+  
 
-    std::string pattern_fio, pattern_desc;
+    string pattern_fio, pattern_desc;
     int need_fio = 0, need_desc = 0;
 
-    std::cout << "\n=== Поиск по полю ФИО ===" << endl;
-    std::cout << "Введите шаблон для поиска в ФИО: ";
-    std::cin.ignore(); // Очищаем буфер
-    std::getline(std::cin, pattern_fio);
+    cout << "Input patternt ";
+    cin.ignore(); // Очищаем буфер
+    getline(cin, pattern_fio);
 
-    std::cout << "Сколько раз должен встречаться шаблон в ФИО: ";
-    std::cin >> need_fio;
-
-    std::cout << "\n=== Поиск по полю Описание ===" << endl;
-    std::cout << "Введите шаблон для поиска в описании: ";
-    std::cin.ignore();
-    std::getline(std::cin, pattern_desc);
-
-    cout << "Сколько раз должен встречаться шаблон в описании: ";
-    cin >> need_desc;
+    cout << "How many times ";
+    cin >> need_fio;
 
     // Чтение данных из файла
     ifstream in("data4.txt");
     vector<Data> data;
 
-    if (!in.is_open()) {
-        cout << "Ошибка открытия файла data4.txt\n";
-        return 1;
-    }
-
+   
     string line;
     int i = 1;
-    cout << "\nЧтение и парсинг данных...\n";
+   
 
     while (getline(in, line) && i <= n) {
         Data parsed_data = parser(line, i);
-        if (parsed_data.line_number != -1) { // Проверяем успешность парсинга
+        if (parsed_data.line_number != -1) {
             data.push_back(parsed_data);
         }
         i++;
 
-        // Прогресс каждые 10000 строк
-        if (i % 10000 == 0) {
-            cout << "Обработано строк: " << i << endl;
-        }
+        
     }
 
     in.close();
-    cout << "Загружено " << data.size() << " записей\n\n";
+  
 
     // Открываем файлы для вывода результатов
     ofstream out_direct("output_direct.txt");
     ofstream out_bmh("output_bmh.txt");
 
-    if (!out_direct.is_open() || !out_bmh.is_open()) {
-        cout << "Ошибка создания выходных файлов\n";
-        return 1;
-    }
+   
 
- 
-
+   
 
     // 1. Прямой поиск
-    cout << "Выполнение прямого поиска...\n";
+    cout << "Simple Search.\n";
     auto start_direct = high_resolution_clock::now();
 
     int found_direct = 0;
@@ -89,9 +70,9 @@ int main()
         string fio_string = getFIOString(item);
 
         int count_fio = naiveSearch(fio_string, pattern_fio);
-        int count_desc = naiveSearch(item.description, pattern_desc);
+        int count_desc = naiveSearch(item.description, pattern_fio);
 
-        if (count_fio >= need_fio && count_desc >= need_desc) {
+        if (count_fio >= need_fio || count_desc >= need_desc) {
             found_direct++;
 
             // Форматируем дату
@@ -111,25 +92,25 @@ int main()
     auto duration_direct = duration_cast<milliseconds>(end_direct - start_direct);
 
     out_direct << string(80, '=') << endl;
-    out_direct << "Найдено записей: " << found_direct << endl;
-    out_direct << "Время поиска: " << duration_direct.count() << " мс" << endl;
+    out_direct << "Found: " << found_direct << endl;
+    out_direct << "Fix: " << duration_direct.count() << " мс" << endl;
 
     // 2. Алгоритм Бойера-Мура-Хорспула
-    cout << "Выполнение поиска алгоритмом Бойера-Мура-Хорспула...\n";
+    cout << "BMX\n";
     auto start_bmh = high_resolution_clock::now();
 
     int found_bmh = 0;
     for (const auto& item : data) {
-        std::string fio_string = getFIOString(item);
+        string fio_string = getFIOString(item);
 
         int count_fio = boyerMooreHorspoolSearch(fio_string, pattern_fio);
-        int count_desc = boyerMooreHorspoolSearch(item.description, pattern_desc);
+        int count_desc = boyerMooreHorspoolSearch(item.description, pattern_fio);
 
         if (count_fio >= need_fio && count_desc >= need_desc) {
             found_bmh++;
 
             // Форматируем дату
-            std::string date_str = to_string(item.date.day) + "." +
+            string date_str = to_string(item.date.day) + "." +
                 to_string(item.date.month) + "." +
                 to_string(item.date.year);
 
@@ -145,28 +126,16 @@ int main()
     auto duration_bmh = duration_cast<milliseconds>(end_bmh - start_bmh);
 
     out_bmh << string(80, '=') << endl;
-    out_bmh << "Найдено записей: " << found_bmh << endl;
-    out_bmh << "Время поиска: " << duration_bmh.count() << " мс" << endl;
+    out_bmh << "Found: " << found_bmh << endl;
+    out_bmh << "Time: " << duration_bmh.count() << " мс" << endl;
 
     // Закрываем файлы
     out_direct.close();
     out_bmh.close();
 
-    // Вывод результатов в консоль
-    cout << "\n========================================\n";
-    cout << ":\n";
-    cout << "========================================\n";
-    cout << "Прямой поиск:\n";
-    cout << "  Найдено записей: " << found_direct << endl;
-    cout << "  Время выполнения: " << duration_direct.count() << " мс\n";
-    cout << endl;
-    cout << "Бойер-Мур-Хорспул:\n";
-    cout << "  Найдено записей: " << found_bmh << endl;
-    cout << "  Время выполнения: " << duration_bmh.count() << " мс\n";
-    cout << endl;
-    cout << "Результаты сохранены в файлы:\n";
+
+    cout << "Result save in fiele:\n";
     cout << "  - output_direct.txt\n";
     cout << "  - output_bmh.txt\n";
-
     return 0;
 }

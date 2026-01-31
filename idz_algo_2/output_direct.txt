@@ -1,0 +1,13 @@
+1         17.10.2020  Veronika.Rose.Sial       31             business analyst working on enterprise systems using React
+2         13.12.2010  Irina.Evgenih.Kozlov     102            business analyst experienced on building e-commerce platforms
+3         19.7.2006   Ivan.Hello.Green         112            graphic designer proficient in web interfaces
+4         22.9.2012   Saha.Alexander.Sial      633            systems analyst focusing on designing educational platforms
+5         12.2.2004   Veronika.Evgenih.Calm    551            junior graphic designer working on enterprise systems using TypeScript
+6         16.6.2008   Gordey.Rose.Spaul        885            data engineer with experience in ml, frontend
+7         15.7.2024   Dmitry.Evgenih.White     12             security analyst working on web applications using Google Cloud
+8         19.2.2025   Andrey.Chisse.Green      372            security analyst experienced on designing financial services
+9         2.8.2002    Saha.Elizabeth.Smit      88             lead systems engineer with experience in cloud, backend
+10        20.12.2006  Ivan.Chisse.White        535            mobile developer proficient on developing financial services
+================================================================================
+Found: 10
+Fix: 2 мс

@@ -137,4 +137,6 @@ int boyerMooreHorspoolSearch(const std::string& text, const std::string& pattern
 	return count;
 }
 
-
+std::string getFIOString(const Data& p) {
+	return p.full_name.name + "." + p.full_name.middle_name + "." + p.full_name.last_name;
+}

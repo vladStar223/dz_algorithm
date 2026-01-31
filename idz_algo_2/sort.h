@@ -169,9 +169,8 @@ std::ostream& operator << (std::ostream& os, Data& data);
 
 
 Data parser(std::string line ,int number);
-std::string getFIOString(const Data& p) {
-	return p.full_name.name + "." + p.full_name.middle_name + "." + p.full_name.last_name;
-}
+std::string getFIOString(const Data& p);
+
 // 1. Прямой (наивный) поиск подстроки
 int naiveSearch(const std::string& text, const std::string& pattern);
 // 2. Алгоритм Бойера-Мура-Хорспула
