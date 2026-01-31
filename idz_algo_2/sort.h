@@ -2,6 +2,8 @@
 #include <string>
 #include <vector>
 #include<sstream>
+const int max_persons = 1000000;
+const int alphabet_size = 256;
 struct Date
 {
 	int day;
@@ -114,7 +116,7 @@ struct Data
 	FullName full_name;
 	long int application_number;
 	long int line_number;
-	std::string data_string;
+	std::string description;
 	bool operator < (const Data& data)
 	{
 		// Сначала сравниваем по дате (по убыванию)
@@ -167,4 +169,10 @@ std::ostream& operator << (std::ostream& os, Data& data);
 
 
 Data parser(std::string line ,int number);
-
+std::string getFIOString(const Data& p) {
+	return p.full_name.name + "." + p.full_name.middle_name + "." + p.full_name.last_name;
+}
+// 1. Прямой (наивный) поиск подстроки
+int naiveSearch(const std::string& text, const std::string& pattern);
+// 2. Алгоритм Бойера-Мура-Хорспула
+int boyerMooreHorspoolSearch(const std::string& text, const std::string& pattern);
