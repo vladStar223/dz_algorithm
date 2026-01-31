@@ -3,6 +3,9 @@
 
 #include <string>
 #include <iostream>
+#include <vector>
+#include "sort.h"
+#include <iomanip>
 using namespace std;
 int main()
 {
@@ -74,20 +77,8 @@ int main()
         return 1;
     }
 
-    // Заголовки таблиц
-    out_direct << left << setw(10) << "№ строки"
-        << setw(12) << "Дата"
-        << setw(25) << "ФИО"
-        << setw(15) << "Номер заявки"
-        << "Описание" << endl;
-    out_direct << string(80, '=') << endl;
+ 
 
-    out_bmh << left << setw(10) << "№ строки"
-        << setw(12) << "Дата"
-        << setw(25) << "ФИО"
-        << setw(15) << "Номер заявки"
-        << "Описание" << endl;
-    out_bmh << string(80, '=') << endl;
 
     // 1. Прямой поиск
     cout << "Выполнение прямого поиска...\n";
@@ -163,7 +154,7 @@ int main()
 
     // Вывод результатов в консоль
     cout << "\n========================================\n";
-    cout << "РЕЗУЛЬТАТЫ ПОИСКА:\n";
+    cout << ":\n";
     cout << "========================================\n";
     cout << "Прямой поиск:\n";
     cout << "  Найдено записей: " << found_direct << endl;
